@@ -133,7 +133,10 @@ main{margin-left:var(--side);padding-top:var(--top)}
 .deal ul{display:flex;flex-wrap:wrap;gap:8px 24px}
 .deal .cost{flex:none;text-align:right}
 .deal .big{margin:0 0 2px;color:var(--gold)}
+.deal .cost{display:grid;justify-items:end}
 .deal .pill{margin-top:14px}
+.deal .eg{margin-top:8px;background:var(--chip-h)}
+.deal .eg:hover{background:#505050}
 .refer{margin-top:16px;display:flex;gap:16px;align-items:center}
 .ic{width:52px;height:52px;border-radius:50%;background:var(--chip-h);display:grid;place-items:center;color:var(--gold);flex:none}
 .refer.last{margin-top:16px}
@@ -202,7 +205,7 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
   .search input{padding:0 12px}
   .top .pill{padding:0 14px}
   .chips{gap:8px}
-  .deal{flex-direction:column;align-items:stretch;gap:20px}.deal .cost{text-align:left}.deal .pill{width:100%}.deal ul{display:grid}.refer{align-items:flex-start}
+  .deal{flex-direction:column;align-items:stretch;gap:20px}.deal .cost{text-align:left;justify-items:stretch}.deal .pill{width:100%}.deal ul{display:grid}.refer{align-items:flex-start}
   .fly{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
   .vids{grid-template-columns:1fr;gap:24px}
   .pics{grid-template-columns:1fr 1fr}
@@ -419,7 +422,7 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
     <article class="box deal">
       <div><h3>Campaign season package</h3><p>Running for a campus position? Get your whole look from one place.</p>
         <ul><li><svg class="i"><use href="#i-ok"/></svg>2 campaign flyers</li><li><svg class="i"><use href="#i-ok"/></svg>1 campaign video, 1 minute long</li><li><svg class="i"><use href="#i-ok"/></svg>Editing included</li></ul></div>
-      <div class="cost"><div class="big">$80</div><div class="sub">$135 if booked separately</div><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener">Book this package</a></div>
+      <div class="cost"><div class="big">$80</div><div class="sub">$135 if booked separately</div><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener">Book this package</a><a class="pill eg" href="#watch=chijindu-cobe" data-v="chijindu-cobe"><svg class="i"><use href="#i-play"/></svg>Watch an example</a></div>
     </article>
     <article class="box refer"><span class="ic"><svg class="i"><use href="#i-gift"/></svg></span><div><h3>Refer a friend, get $10 off</h3><p>When someone you send books with me, you get $10 off your next order. Have them mention your name when they DM.</p></div></article>
   </section>
@@ -492,8 +495,7 @@ const videos=[
  {v:'aggie-cinema',t:'Aggie Cinema',s:'RHA · Promo skit',d:'0:59'},
  {v:'aggie-cinema-info',t:'Are You Going to Aggie Cinema?',s:'RHA · Event promo',d:'0:23',th:1},
  {v:'intern-teaser',t:'Intern Program Teaser',s:'RHA · Recruitment promo',d:'0:24'},
- {v:'esl-retreat',t:'ESL Retreat',s:'Vertical social cut',d:'0:34',tall:1},
- {v:'distin-atl',t:'The Distin Takes on ATL',s:'Atlanta trip · Vlog',d:'1:52',th:1}];
+ {v:'esl-retreat',t:'ESL Retreat',s:'Vertical social cut',d:'0:34',tall:1}];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 // placeholders clear as each picture arrives (or fails)
