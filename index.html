@@ -3,343 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>rytnFX — Event Video, Photography &amp; Design · Greensboro, NC</title>
-<meta name="description" content="rytnFX by Ryan Kevena: event recap videos, promos, photography and flyer design for campus organizations, teams and events at NC A&T and around Greensboro.">
-<meta property="og:title" content="rytnFX — Event Video, Photography & Design">
-<meta property="og:description" content="Recaps, promos, photos and flyers for campus orgs, teams and events. Book a shoot.">
+<title>rytnFX — Flyers, Event Video &amp; Photography · Greensboro, NC</title>
+<meta name="description" content="rytnFX by Ryan Kevena: flyers, campaign posters, event videos and photography for campus organizations, teams and events at NC A&amp;T and around Greensboro. See work and prices.">
+<meta property="og:title" content="rytnFX — Flyers, Event Video &amp; Photography">
+<meta property="og:description" content="Flyers, recaps, promos and photos for campus orgs, teams and events. See work and prices.">
 <meta property="og:image" content="https://ryankev.github.io/rytnfx/assets/img/profile.jpg">
 <meta property="og:url" content="https://ryankev.github.io/rytnfx/">
+<meta name="theme-color" content="#0f0f0f">
 <link rel="icon" href="assets/img/avatar.jpg">
 <link rel="apple-touch-icon" href="assets/img/avatar.jpg">
+<link rel="preload" href="assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Roboto;src:url(assets/fonts/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --bg:#0B111D; --bg-2:#101827; --surface:#151F31; --surface-2:#1C2940; --line:#2C3E5C;
-  --text:#F1F5FC; --muted:#AFC0D9; --dim:#7388A8;
-  --accent:#A6C8FF; --accent-ink:#102A50; --accent-soft:#223858;
-  --gold:#FFD482; --gold-ink:#3A2A06; --gold-soft:#3D2C10;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --serif:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --bg:#0f0f0f; --raised:#212121; --chip:#272727; --chip-h:#3f3f3f; --line:#303030;
+  --text:#f1f1f1; --muted:#aaa; --gold:#FFD482; --gold-ink:#2b1f04;
+  --top:56px; --side:240px; --pad:24px;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-img,video{max-width:100%;display:block}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.08}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-svg.i{width:20px;height:20px;flex:none}
-/* grain */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{scroll-padding-top:calc(var(--top) + 64px)}
+body{background:var(--bg);color:var(--text);font:14px/1.45 Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
-.nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand .av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.brand .logo{height:34px;width:auto;filter:brightness(0) invert(1)}
-.links{display:flex;gap:2px;margin-left:auto}
-.links a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px}
-.links a:hover{color:var(--text);background:var(--surface)}
-.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .15s,background .15s,border-color .15s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);background:var(--surface-2)}
-.btn.gold{background:var(--gold);color:var(--gold-ink);border-color:transparent}
-.btn.gold:hover{background:#ffe0a3}
-.btn.sm{height:38px;padding:0 14px;font-size:14px}
-.btn svg.i{width:17px;height:17px}
-@media (max-width:900px){
-  .nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}
-  .nav .btn.sm{margin-left:auto}
-  .links{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
-  .links::-webkit-scrollbar{display:none}
-}
+/* top bar */
+.top{position:fixed;inset:0 0 auto;height:var(--top);z-index:40;display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;align-items:center;gap:24px;padding:0 16px;background:var(--bg)}
+.top .l{display:flex;align-items:center;gap:12px}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ib:hover{background:var(--chip)}
+.brand{display:flex;align-items:center;height:40px}
+.brand img{height:46px;width:auto;filter:brightness(0) invert(1)}
+.search{display:flex;height:40px}
+.search input{flex:1;min-width:0;background:#121212;border:1px solid var(--line);border-right:0;border-radius:40px 0 0 40px;padding:0 16px;font-size:16px;outline:0}
+.search input:focus{border-color:var(--gold)}
+.search input::-webkit-search-cancel-button{filter:grayscale(1) brightness(1.6)}
+.search button{width:64px;border:1px solid var(--line);background:#222;border-radius:0 40px 40px 0;display:grid;place-items:center}
+.search button:hover{background:var(--chip)}
+.top .r{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:18px;background:var(--chip);font-weight:500;white-space:nowrap}
+.pill:hover{background:var(--chip-h)}
+.pill.gold{background:var(--gold);color:var(--gold-ink)}
+.pill.gold:hover{background:#ffe1a8}
+.pill svg.i{width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 72px}
-.glow{position:absolute;inset:0;pointer-events:none;filter:blur(90px);opacity:.55}
-.glow span{position:absolute;border-radius:50%}
-.glow span:nth-child(1){width:44vmin;height:44vmin;right:4vmin;top:-8vmin;background:var(--gold);opacity:.22;animation:d1 28s ease-in-out infinite}
-.glow span:nth-child(2){width:40vmin;height:40vmin;left:-10vmin;bottom:-12vmin;background:var(--accent);opacity:.25;animation:d2 34s ease-in-out infinite}
-@keyframes d1{50%{transform:translate(-6vmin,6vmin)}}
-@keyframes d2{50%{transform:translate(7vmin,-5vmin)}}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-.hero .mark{height:92px;width:auto;filter:brightness(0) invert(1);margin:-8px 0 8px -6px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.hero h1{font-size:clamp(42px,6.4vw,80px);margin:14px 0 20px;letter-spacing:-.04em}
-.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);letter-spacing:-.02em}
-.lede{font-size:19px;color:var(--muted);max-width:560px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
-.chip .dot{width:7px;height:7px;border-radius:50%;background:#7FD3B0}
-.shot{position:relative;justify-self:center;width:100%;max-width:390px}
-.shot .frame{aspect-ratio:4/5;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.rec{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:9px;background:rgba(8,12,20,.65);backdrop-filter:blur(8px);font:700 12px var(--sans);letter-spacing:.08em;color:#fff}
-.rec i{width:9px;height:9px;border-radius:50%;background:#ff4d5e;animation:blink 1.4s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-.tag{position:absolute;right:-18px;bottom:28px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);font-weight:650;font-size:14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.7)}
-.tag small{display:block;color:var(--dim);font-weight:500;font-size:12px}
-@media (max-width:880px){.hero-grid{grid-template-columns:1fr;gap:36px}.shot{max-width:320px;order:-1}.tag{right:-8px}.hero .mark{height:72px}}
+/* sidebar */
+.side{position:fixed;top:var(--top);bottom:0;left:0;width:var(--side);padding:12px;overflow:auto;z-index:30;scrollbar-width:thin}
+.side a{display:flex;align-items:center;gap:24px;height:40px;padding:0 12px;border-radius:10px}
+.side a:hover{background:var(--chip)}
+.side a.on{background:var(--chip);font-weight:500}
+.side hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.side h2{font-size:16px;font-weight:500;padding:6px 12px 4px}
+.side .av{width:24px;height:24px}
+.side p{color:var(--muted);font-size:12px;padding:12px}
+main{margin-left:var(--side);padding-top:var(--top)}
+.mini{--side:72px}
+.mini .side{padding:4px}
+.mini .side a{flex-direction:column;gap:6px;height:74px;justify-content:center;padding:0;font-size:10px}
+.mini .side :is(hr,h2,p,.x){display:none}
 
-/* marquee */
-.marq{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:14px 0}
-.marq div{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite;color:var(--muted);font-weight:650;font-size:15px;letter-spacing:.02em}
-.marq span{display:flex;align-items:center;gap:40px}
-.marq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* chips */
+.chips{position:sticky;top:var(--top);z-index:20;background:var(--bg);display:flex;gap:12px;padding:12px var(--pad);overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{height:32px;padding:0 12px;border-radius:8px;background:var(--chip);font-weight:500;white-space:nowrap;flex:none}
+.chips button:hover{background:var(--chip-h)}
+.chips button[aria-pressed=true]{background:var(--text);color:#0f0f0f}
 
-/* sections */
-section{padding:88px 0}
-.head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-.head h2{font-size:clamp(32px,4.4vw,52px);margin-top:10px}
-.head h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
-.head p{color:var(--muted);max-width:460px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px}
+/* shelves */
+.shelf{padding:12px var(--pad) 28px;border-bottom:1px solid var(--line)}
+.shelf:last-of-type{border-bottom:0}
+.shelf>h2,.sh h2{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;line-height:28px}
+.shelf>h2{margin-bottom:16px}
+.shelf h2 svg.i{color:var(--gold)}
+.fly{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}
+.card .t{font-size:16px;font-weight:500;line-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .m{color:var(--muted);margin-top:2px}
+.poster{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--raised);margin-bottom:10px}
+.poster .bk{position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;filter:blur(18px) brightness(.55)}
+.poster .fg{position:relative;width:100%;height:100%;object-fit:contain}
+.fly .t{font-size:14px;line-height:20px}
+.more{display:flex;align-items:center;gap:16px;margin-top:20px}
+.more::before,.more::after{content:"";flex:1;height:1px;background:var(--line)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:12px}
+.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th.tall .fg,.th.tall video{object-fit:contain}
+.th.tall .bk{filter:blur(18px) brightness(.6);transform:scale(1.15)}
+.du{position:absolute;right:8px;bottom:8px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.8);font-size:12px;font-weight:500}
+.meta{display:flex;gap:12px}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pics button{border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--raised)}
+.pics img{width:100%;height:100%;object-fit:cover}
+.poster,.th,.pics button{transition:border-radius .2s}
+.card:hover .poster,.card:hover .th,.pics button:hover{border-radius:4px}
+.none{padding:64px var(--pad);text-align:center;color:var(--muted);font-size:16px}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.svc .card{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
-.svc .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
-.svc .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
-.svc .ic svg{width:24px;height:24px}
-.svc h3{font-size:20px}
-.svc p{color:var(--muted);font-size:15px}
-.svc ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:4px}
-.svc li{font-size:14px;color:var(--muted);padding-left:20px;position:relative}
-.svc li::before{content:"";position:absolute;left:3px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
-.svc .go{margin-top:auto;padding-top:8px;font-weight:650;font-size:14px;color:var(--accent);text-decoration:none}
-@media (max-width:1000px){.svc{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.svc{grid-template-columns:1fr}}
+/* pricing + gear */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--raised);border-radius:12px;padding:20px}
+.box h3{font-size:18px;font-weight:700;line-height:24px}
+.box .big{font-size:36px;font-weight:700;line-height:1.15;margin:10px 0 2px}
+.box .sub{color:var(--muted)}
+.box ul{list-style:none;margin-top:14px;padding-top:14px;border-top:1px solid #3a3a3a;display:grid;gap:8px}
+.box li{display:flex;gap:10px}
+.box li svg.i{width:18px;height:18px;margin-top:1px;color:var(--gold)}
+.tiers{margin-top:10px}
+.tiers div{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0}
+.tiers dt{font-size:15px}
+.tiers dd{font-size:22px;font-weight:700}
+.note{display:flex;gap:12px;align-items:center;margin-bottom:16px;font-size:16px}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+.gear .box{display:flex;gap:16px;align-items:center}
+.gear .ic{width:52px;height:52px;border-radius:50%;background:var(--chip-h);display:grid;place-items:center;color:var(--gold);flex:none}
 
-/* reel */
-.player{display:grid;grid-template-columns:1fr 330px;gap:16px}
-.stage{position:relative;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/9}
-.stage video{width:100%;height:100%;object-fit:contain;background:#000}
-.stage.tall video{object-fit:contain}
-.now{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
-.now b{font-size:20px}
-.now span{color:var(--muted);font-size:14px}
-.list{display:flex;flex-direction:column;gap:10px;max-height:min(70vh,620px);overflow:auto;padding-right:4px}
-.item{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;text-align:left;padding:8px;border-radius:14px;border:1px solid transparent;transition:background .15s,border-color .15s}
-.item:hover{background:var(--surface)}
-.item[aria-current="true"]{background:var(--surface);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
-.item img{width:120px;height:68px;object-fit:cover;border-radius:9px}
-.item b{display:block;font-size:14px;line-height:1.3}
-.item small{color:var(--dim);font-size:12px}
-@media (max-width:900px){.player{grid-template-columns:1fr}.list{max-height:none;display:grid;grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr}.item img{width:100%;height:auto;aspect-ratio:16/9}}
+/* channel */
+.chan{display:flex;gap:24px;align-items:center;padding-top:32px;padding-bottom:32px}
+.chan>img{width:160px;height:160px;border-radius:50%;object-fit:cover}
+.chan h2{font-size:36px;line-height:1.15;display:block}
+.chan .h{margin:6px 0 10px;color:var(--muted)}
+.chan .h b{color:var(--text);font-weight:500}
+.chan p{max-width:640px;font-size:15px}
+.chan .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
 
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.gal button{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
-.gal img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
-.gal button:hover img{transform:scale(1.04)}
-.gal em{position:absolute;z-index:1;top:8px;left:8px;font:700 12px var(--sans);font-style:normal;padding:4px 9px;border-radius:8px;background:var(--gold);color:var(--gold-ink)}
-.gal span{position:absolute;left:8px;right:8px;bottom:8px;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;background:rgba(8,12,20,.8);color:#fff;opacity:0;transition:opacity .2s;text-align:left}
-.gal button:hover span,.gal button:focus-visible span{opacity:1}
-.gal .more{display:none}
-.gal.all .more{display:block}
-.center{display:flex;justify-content:center;margin-top:26px}
-@media (max-width:1000px){.gal{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:600px){.gal{grid-template-columns:1fr 1fr}}
-
-/* photos */
-.photos{columns:3 280px;column-gap:14px}
-.photos button{display:block;width:100%;margin:0 0 14px;break-inside:avoid;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.photos img{width:100%;transition:transform .4s}
-.photos button:hover img{transform:scale(1.03)}
-.ig{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 28px;margin-top:22px;overflow:hidden;position:relative}
-.ig::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(225,48,108,.3),transparent);pointer-events:none}
-.ig img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.ig h3{font-size:20px}
-.ig p{color:var(--muted);font-size:15px}
-.ig>*{position:relative}
-@media (max-width:640px){.ig{grid-template-columns:1fr;text-align:left}}
-
-
-/* book */
-.book{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:36px;position:relative;overflow:hidden}
-.book::before{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 22%,transparent),transparent);pointer-events:none}
-.book>*{position:relative}
-.book h2{font-size:clamp(32px,4vw,48px);margin:10px 0 14px}
-.book h2 em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold)}
-.book p{color:var(--muted)}
-.book .bav{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-@media (max-width:860px){.book{grid-template-columns:1fr;padding:26px}}
-
-footer{padding:40px 0 56px;color:var(--dim);font-size:13px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer img{height:38px;filter:brightness(0) invert(1);opacity:.85}
-footer a{color:var(--muted)}
+/* watch */
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px;padding:24px;max-width:1700px}
+.stage{aspect-ratio:16/9;max-height:calc(100vh - 210px);width:100%;border-radius:12px;overflow:hidden;background:#000}
+.stage video{width:100%;height:100%;object-fit:contain}
+.watch h2{font-size:20px;line-height:28px;margin-top:12px}
+.own{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.own .av{width:40px;height:40px}
+.own b{display:block;font-size:16px;font-weight:500}
+.own small{color:var(--muted);font-size:12px}
+.own .pill{margin-left:8px}
+.own .back{margin-left:auto}
+.desc{background:var(--chip);border-radius:12px;padding:12px;margin-top:12px}
+.desc b{font-weight:500}
+.up{display:grid;gap:8px;align-content:start}
+.up h3{font-size:16px;font-weight:500;margin-bottom:4px}
+.up .card{display:grid;grid-template-columns:168px 1fr;gap:8px}
+.up .th{margin:0;border-radius:8px}
+.up .meta .av{display:none}
+.up .t{font-size:14px;line-height:20px}
+.up .m{font-size:12px}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:300;background:rgba(4,7,12,.92);display:grid;place-items:center;padding:24px;backdrop-filter:blur(6px)}
-.lb[hidden]{display:none}
-.lb img{max-height:84vh;max-width:min(94vw,1100px);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.lb p{color:#fff;text-align:center;margin-top:12px;font-weight:600}
-.lb .x,.lb .nv{position:absolute;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1);border-radius:12px}
-.lb .x{top:18px;right:18px;width:44px;height:44px}
-.lb .nv{top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%}
-.lb .pv{left:16px}.lb .nx{right:16px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:20px 64px}
+.lb figure{display:grid;justify-items:center}
+.lb img{max-height:86vh;max-width:min(100%,1200px);border-radius:8px}
+.lb p{margin-top:12px;font-size:16px;font-weight:500;text-align:center}
+.lb .ib{position:absolute;background:var(--chip);width:44px;height:44px}
+.lb .ib:hover{background:var(--chip-h)}
+.lb .x{top:16px;right:16px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
 
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.glow span,.marq div,.rec i{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.bot{display:none}
+@media (max-width:1250px){.fly{grid-template-columns:repeat(4,minmax(0,1fr))}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.watch{grid-template-columns:1fr}.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.prices{grid-template-columns:1fr}}
+@media (max-width:760px){
+  :root{--pad:12px}
+  html{scroll-padding-top:112px}
+  .side,#menu,.top .r .av{display:none}
+  main{margin-left:0;padding-bottom:60px}
+  .top{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:0 12px}
+  .brand img{height:38px}
+  .search button{width:44px}
+  .search input{padding:0 12px}
+  .top .pill{padding:0 14px}
+  .chips{gap:8px}
+  .fly{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .vids{grid-template-columns:1fr;gap:24px}
+  .pics{grid-template-columns:1fr 1fr}
+  .gear{grid-template-columns:1fr}
+  .chan{flex-direction:column;align-items:flex-start;gap:16px}
+  .chan>img{width:96px;height:96px}
+  .chan h2{font-size:28px}
+  .watch{padding:0 0 24px;gap:20px}
+  .stage{border-radius:0;max-height:70vh}
+  .watch .inf,.up{padding:0 12px}
+  .own .back{margin-left:0}
+  .lb{padding:20px 12px}.lb .pv,.lb .nx{top:auto;bottom:16px}
+  .bot{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bot a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:10px}
+}
 </style>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 10 6-3v10l-6-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
-  <symbol id="i-clap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="m4 11-.9-3.9 15.6-3.6.9 3.9z"/><path d="m8.5 6 2 3.5M13.5 4.9l2 3.4"/></g></symbol>
-  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
-  <symbol id="i-pal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.4-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/></g></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></g></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+  <symbol id="i-menu-i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-flyer" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11h7M8.5 16.5h3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.3 4.5 2.7-4.5 2.7z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 5h-5L7.5 8H4a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 4 20h16a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 20 8h-3.500z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12V4.500a1 1 0 0 1 1-1H12l8.5 8.5-8.5 8.500z"/><circle cx="8" cy="8" r="1.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.500a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7v.01"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.500L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lt" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-rt" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </svg>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="rytnFX home"><img class="av" src="assets/img/avatar.jpg" alt=""><img class="logo" src="assets/img/rytnfx.png" alt="rytnFX"></a>
-    <nav class="links" aria-label="Sections">
-      <a href="#services">Services</a>
-      <a href="#reel">Video</a>
-      <a href="#design">Design</a>
-      <a href="#photo">Photography</a>
-    </nav>
-    <a class="btn gold sm" href="#book">Book a shoot</a>
+<header class="top">
+  <div class="l">
+    <button class="ib" id="menu" aria-label="Collapse or expand menu"><svg class="i"><use href="#i-menu-i"/></svg></button>
+    <a class="brand" href="#top" aria-label="rytnFX home"><img src="assets/img/rytnfx.png" alt="rytnFX"></a>
   </div>
+  <form class="search" id="search" role="search"><input type="search" id="q" placeholder="Search" aria-label="Search flyers, videos and photos" autocomplete="off"><button aria-label="Search"><svg class="i"><use href="#i-find"/></svg></button></form>
+  <div class="r"><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener">Book</a><a href="#about" aria-label="About Ryan"><img class="av" src="assets/img/avatar.jpg" alt=""></a></div>
 </header>
 
+<nav class="side" aria-label="Sections">
+  <a href="#top" class="on"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="#flyers"><svg class="i"><use href="#i-flyer"/></svg>Flyers</a>
+  <a href="#videos"><svg class="i"><use href="#i-play"/></svg>Videos</a>
+  <a href="#photos"><svg class="i"><use href="#i-cam"/></svg>Photos</a>
+  <hr>
+  <h2>Work with me</h2>
+  <a href="#prices"><svg class="i"><use href="#i-tag"/></svg>Prices</a>
+  <a href="#gear" class="x"><svg class="i"><use href="#i-cam"/></svg>Equipment</a>
+  <a href="#about"><svg class="i"><use href="#i-user"/></svg>About</a>
+  <hr>
+  <h2>Follow</h2>
+  <a class="x" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener"><img class="av" src="assets/img/avatar.jpg" alt="">@rytnfx</a>
+  <p>© 2026 rytnFX · Ryan Kevena</p>
+</nav>
+
 <main id="top">
-<div class="hero">
-  <div class="glow" aria-hidden="true"><span></span><span></span></div>
-  <div class="wrap hero-grid">
-    <div>
-      <img class="mark" src="assets/img/rytnfx.png" alt="rytnFX">
-      <div class="eyebrow">Video · Photo · Design — Greensboro, NC</div>
-      <h1>Your event, <em>captured</em> and cut to be shared.</h1>
-      <p class="lede">I'm Ryan Kevena, the camera behind rytnFX. I film and photograph campus events, cut recap and promo videos, and design the flyers that fill the room — for student organizations, teams and anyone with something worth showing off.</p>
-      <div class="cta">
-        <a class="btn gold" href="#book">Book a shoot <svg class="i"><use href="#i-arrow"/></svg></a>
-        <a class="btn" href="#reel"><svg class="i"><use href="#i-play"/></svg>Watch the reel</a>
-      </div>
-      <div class="chips">
-        <span class="chip"><span class="dot"></span>Taking bookings</span>
-        <span class="chip">Based at NC A&amp;T</span>
-        <span class="chip">Shoot · edit · design, one person</span>
-      </div>
-    </div>
-    <div class="shot">
-      <div class="frame"><img src="assets/img/profile.jpg" alt="Ryan Kevena holding a Canon camera, wearing an NC A&amp;T sweater"></div>
-      <div class="rec" aria-hidden="true"><i></i>REC</div>
-      <div class="tag">Ryan Kevena<small>Founder · rytnFX</small></div>
+<h1 class="sr">rytnFX — flyers, event videos and photography by Ryan Kevena</h1>
+
+<div id="watch" class="watch" hidden>
+  <div>
+    <div class="stage"><video id="vid" controls playsinline preload="metadata"></video></div>
+    <div class="inf">
+      <h2 id="wT" tabindex="-1"></h2>
+      <div class="own"><img class="av" src="assets/img/avatar.jpg" alt=""><div><b>rytnFX</b><small>Ryan Kevena</small></div><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener">Book a video</a><a class="pill back" href="#videos">All videos</a></div>
+      <div class="desc"><b id="wS"></b><br>Shot and edited by Ryan Kevena.</div>
     </div>
   </div>
+  <aside class="up" aria-label="More videos"><h3>Up next</h3><div id="next" style="display:grid;gap:8px"></div></aside>
 </div>
 
-<div class="marq" aria-hidden="true"><div>
-  <span>Event recaps</span><span>Promo videos</span><span>Showcases &amp; pageants</span><span>Tournaments</span><span>Game-day graphics</span><span>Flyers</span><span>Event photography</span><span>Social cuts</span>
-  <span>Event recaps</span><span>Promo videos</span><span>Showcases &amp; pageants</span><span>Tournaments</span><span>Game-day graphics</span><span>Flyers</span><span>Event photography</span><span>Social cuts</span>
-</div></div>
+<div id="home">
+  <div class="chips" id="chips" role="group" aria-label="Filter work"></div>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="head rv">
-      <div><div class="eyebrow">Services</div><h2>What I can make <em>for you</em></h2></div>
-      <p>Book one service or the whole package. Most events get a recap, a few photos and the flyer that promoted it — all in one look.</p>
-    </div>
-    <div class="svc">
-      <article class="card rv"><div class="ic"><svg><use href="#i-video"/></svg></div><h3>Event recaps</h3><p>Your event, cut into a recap people actually rewatch and share.</p><ul><li>Filmed on the day</li><li>Edited with music &amp; captions</li><li>Widescreen and vertical cuts</li></ul><a class="go" href="#reel">See recaps →</a></article>
-      <article class="card rv"><div class="ic"><svg><use href="#i-clap"/></svg></div><h3>Promos &amp; skits</h3><p>Short scripted videos that build hype before the event.</p><ul><li>Concept &amp; script help</li><li>Shot &amp; edited by me</li><li>Teasers for interest meetings</li></ul><a class="go" href="#reel">See promos →</a></article>
-      <article class="card rv"><div class="ic"><svg><use href="#i-cam"/></svg></div><h3>Photography</h3><p>Candid event coverage and posed shots of your people.</p><ul><li>Event &amp; campus coverage</li><li>Group and org photos</li><li>Edited, ready to post</li></ul><a class="go" href="#photo">See photos →</a></article>
-      <article class="card rv"><div class="ic"><svg><use href="#i-pal"/></svg></div><h3>Graphic design</h3><p>Flyers and social graphics that match your brand.</p><ul><li>Event flyers</li><li>Game day, final score &amp; birthday posts</li><li>Board &amp; member reveals</li></ul><a class="go" href="#design">See designs →</a></article>
-    </div>
-  </div>
-</section>
+  <section class="shelf" id="flyers" data-work><h2><svg class="i"><use href="#i-flyer"/></svg>Flyers</h2><div class="fly" id="gal"></div><div class="more" id="moreW"><button class="pill" id="more">Show all flyers</button></div></section>
 
-<!-- REEL -->
-<section id="reel" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <div><div class="eyebrow">Video</div><h2>The <em>reel</em></h2></div>
-      <p>Every video here was shot and edited by me. Pick one from the list to play it.</p>
-    </div>
-    <div class="player rv">
-      <div>
-        <div class="stage" id="stage"><video id="vid" controls playsinline preload="metadata" poster="assets/video/celebrity-recap.jpg"><source src="assets/video/celebrity-recap.mp4" type="video/mp4"></video></div>
-        <div class="now"><b id="nowT">Oh, So You Want to Be a Celebrity? — Recap</b><span id="nowS">RHA showcase · event recap</span></div>
-      </div>
-      <div class="list" id="list">
-        <button class="item" aria-current="true" data-v="celebrity-recap" data-t="Oh, So You Want to Be a Celebrity? — Recap" data-s="RHA showcase · event recap"><img src="assets/video/celebrity-recap.jpg" alt=""><span><b>Celebrity Showcase Recap</b><small>Event recap · 2:06</small></span></button>
-        <button class="item" data-v="mupsi-recap" data-t="Mu Psi Pageant — Recap" data-s="Pageant · stage coverage"><img src="assets/video/mupsi-recap.jpg" alt=""><span><b>Mu Psi Pageant Recap</b><small>Stage coverage · 2:00</small></span></button>
-        <button class="item" data-v="rha-records" data-t="Coulda Been RHA Records — Auditions" data-s="Interview series · captions &amp; edit"><img src="assets/video/rha-records.jpg" alt=""><span><b>Coulda Been RHA Records</b><small>Audition series · 2:07</small></span></button>
-        <button class="item" data-v="rha-3v3" data-t="RHA 3v3 Tournament — Recap" data-s="Sports event recap"><img src="assets/video/rha-3v3.jpg" alt=""><span><b>RHA 3v3 Tournament</b><small>Sports recap · 1:53</small></span></button>
-        <button class="item" data-v="aggie-cinema" data-t="Aggie Cinema" data-s="Promo skit"><img src="assets/video/aggie-cinema.jpg" alt=""><span><b>Aggie Cinema</b><small>Promo skit · 0:59</small></span></button>
-        <button class="item" data-v="intern-teaser" data-t="Intern Program Teaser" data-s="Recruitment promo"><img src="assets/video/intern-teaser.jpg" alt=""><span><b>Intern Program Teaser</b><small>Promo · 0:24</small></span></button>
-        <button class="item" data-v="esl-retreat" data-tall="1" data-t="ESL Retreat" data-s="Vertical social cut"><img src="assets/video/esl-retreat.jpg" alt=""><span><b>ESL Retreat</b><small>Vertical cut · 0:34</small></span></button>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="shelf" id="videos" data-work><h2><svg class="i"><use href="#i-play"/></svg>Videos</h2><div class="vids" id="vids"></div></section>
 
-<!-- DESIGN -->
-<section id="design" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <div><div class="eyebrow">Graphic design</div><h2>Flyers that <em>fill the room</em></h2></div>
-      <p>Game-day graphics, event flyers and member reveals. Best work first — tap any design to see it full size.</p>
-    </div>
-    <div class="gal rv" id="gal"></div>
-    <div class="center"><button class="btn" id="more">Show all designs</button></div>
-  </div>
-</section>
+  <section class="shelf" id="photos" data-work><h2><svg class="i"><use href="#i-cam"/></svg>Photos</h2><div class="pics" id="pics"></div></section>
 
-<!-- PHOTO -->
-<section id="photo" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <div><div class="eyebrow">Photography</div><h2>Moments, <em>kept</em></h2></div>
-      <p>From Aggie move-in day to a night of painted pumpkins. More of my photography lives on Instagram.</p>
-    </div>
-    <div class="photos rv" id="photos"></div>
-    <div class="card ig rv">
-      <img src="assets/img/avatar.jpg" alt="">
-      <div><h3>@rytnfx on Instagram</h3><p>New shoots, behind the scenes and recaps as they drop.</p></div>
-      <a class="btn gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>Follow @rytnfx</a>
-    </div>
-  </div>
-</section>
+  <p class="none" id="none" hidden>Nothing matches that search. Try “basketball”, “RHA” or “recap”.</p>
 
-<!-- BOOK -->
-<section id="book" style="padding-top:20px">
-  <div class="wrap">
-    <div class="card book rv">
-      <img class="bav" src="assets/img/avatar.jpg" alt="">
-      <div>
-        <div class="eyebrow">Book rytnFX</div>
-        <h2>Got an event <em>coming up?</em></h2>
-        <p>DM <b>@rytnfx</b> on Instagram with your date and what you need, and I'll get back to you with details.</p>
-      </div>
-      <a class="btn gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>DM @rytnfx</a>
+  <section class="shelf" id="prices" data-info>
+    <h2><svg class="i"><use href="#i-tag"/></svg>Prices</h2>
+    <p class="note">Editing is included. Every photo and every video is edited before you get it.</p>
+    <div class="prices">
+      <article class="box"><h3>Flyers &amp; campaign posters</h3><div class="big">$35</div><div class="sub">Per design</div>
+        <ul><li><svg class="i"><use href="#i-ok"/></svg>Event flyers and campaign posters</li><li><svg class="i"><use href="#i-ok"/></svg>Game day, final score and birthday posts</li><li><svg class="i"><use href="#i-ok"/></svg>Board and member reveals</li></ul></article>
+      <article class="box"><h3>Videos</h3>
+        <dl class="tiers"><div><dt>0–45 seconds</dt><dd>$50</dd></div><div><dt>45 seconds–1:30</dt><dd>$60</dd></div><div><dt>1:30–3:00</dt><dd>$70</dd></div></dl>
+        <ul><li><svg class="i"><use href="#i-ok"/></svg>Filmed and fully edited</li><li><svg class="i"><use href="#i-ok"/></svg>Music and captions</li><li><svg class="i"><use href="#i-ok"/></svg>Recaps, promos and skits</li></ul></article>
+      <article class="box"><h3>Photoshoot</h3><div class="big">$30</div><div class="sub">Outside, no studio booked</div>
+        <ul><li><svg class="i"><use href="#i-ok"/></svg>Edited photos, ready to post</li><li><svg class="i"><use href="#i-ok"/></svg>Group and org photos</li><li><svg class="i"><use href="#i-ok"/></svg>Event and campus coverage</li></ul></article>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="shelf" id="gear" data-info>
+    <h2><svg class="i"><use href="#i-cam"/></svg>Shot on Canon</h2>
+    <div class="gear">
+      <div class="box"><span class="ic"><svg class="i"><use href="#i-cam"/></svg></span><div><h3>Canon EOS Rebel SL1</h3><div class="sub">Main camera</div></div></div>
+      <div class="box"><span class="ic"><svg class="i"><use href="#i-cam"/></svg></span><div><h3>Canon EOS Rebel T7</h3><div class="sub">Secondary camera</div></div></div>
+    </div>
+  </section>
+
+  <section class="shelf chan" id="about" data-info>
+    <img src="assets/img/avatar.jpg" alt="Ryan Kevena">
+    <div><h2>rytnFX</h2><div class="h"><b>@rytnfx</b> · Ryan Kevena · Greensboro, NC</div>
+      <p>I film and photograph campus events, cut recap and promo videos, and design flyers for student organizations and teams. I'm based at NC A&amp;T. To book, DM me on Instagram with your date and what you need.</p>
+      <div class="acts"><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>DM @rytnfx to book</a><a class="pill" href="#prices">See prices</a></div></div>
+  </section>
+</div>
+<footer>© 2026 rytnFX · Ryan Kevena</footer>
 </main>
 
-<footer><div class="wrap"><img src="assets/img/rytnfx.png" alt="rytnFX"><span>© 2026 rytnFX · Ryan Kevena</span></div></footer>
+<nav class="bot" aria-label="Quick links">
+  <a href="#top"><svg class="i"><use href="#i-home"/></svg>Home</a><a href="#videos"><svg class="i"><use href="#i-play"/></svg>Videos</a><a href="#photos"><svg class="i"><use href="#i-cam"/></svg>Photos</a><a href="#prices"><svg class="i"><use href="#i-tag"/></svg>Prices</a><a href="#about"><svg class="i"><use href="#i-user"/></svg>About</a>
+</nav>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image preview">
-  <button class="x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <button class="nv pv" aria-label="Previous"><svg class="i" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <figure><img alt=""><p></p></figure>
-  <button class="nv nx" aria-label="Next"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="ib x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  <button class="ib pv" aria-label="Previous"><svg class="i"><use href="#i-lt"/></svg></button>
+  <button class="ib nx" aria-label="Next"><svg class="i"><use href="#i-rt"/></svg></button>
 </div>
 
 <script>
@@ -353,39 +317,89 @@ const designs=[
  ['milkshakes','Milkshakes & Mocktails'],['fixer-upper','Fixer Upper'],['aggie-cover','Aggie cover'],['the-president','The President'],
  ['independence','Happy Independence, 1891'],['quise-visuals','@quisevisuals promo']];
 const photos=['move-in-005','move-in-013','move-in-003','pumpkin-049','move-in-004','move-in-012','move-in-006','pumpkin-051','move-in-002','move-in-014','move-in-010','pumpkin-050','move-in-007','move-in-011','move-in-009','pumpkin-052','move-in-008'];
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const gal=document.getElementById('gal');
-gal.innerHTML=designs.map(([f,c],n)=>`<button class="${n>=10?'more':''}" data-src="assets/work/${f}.jpg" data-cap="${esc(c)}">${n<6?`<em>#${n+1}</em>`:''}<img loading="lazy" src="assets/work/${f}.jpg" alt="${esc(c)}"><span>${esc(c)}</span></button>`).join('');
-document.getElementById('more').onclick=e=>{gal.classList.toggle('all');e.target.textContent=gal.classList.contains('all')?'Show fewer':'Show all designs'};
-const ph=document.getElementById('photos');
-ph.innerHTML=photos.map(f=>{const c=f.startsWith('pumpkin')?'Pumpkin painting night':'Aggie move-in day';return `<button data-src="assets/photo/${f}.jpg" data-cap="${c}"><img loading="lazy" src="assets/photo/${f}.jpg" alt="${c} — photo by rytnFX"></button>`}).join('');
+const videos=[
+ {v:'celebrity-recap',t:'Oh, So You Want to Be a Celebrity? — Recap',s:'RHA showcase · Event recap',d:'2:06',th:1},
+ {v:'mupsi-recap',t:'Mu Psi Pageant — Recap',s:'Pageant · Event recap',d:'2:00',th:1},
+ {v:'rha-3v3',t:'RHA 3v3 Tournament — Recap',s:'Basketball · Event recap',d:'1:53',th:1},
+ {v:'rha-records',t:'Coulda Been RHA Records — Auditions',s:'Interview series',d:'2:07'},
+ {v:'aggie-cinema',t:'Aggie Cinema',s:'RHA · Promo skit',d:'0:59'},
+ {v:'intern-teaser',t:'Intern Program Teaser',s:'RHA · Recruitment promo',d:'0:24'},
+ {v:'esl-retreat',t:'ESL Retreat',s:'Vertical social cut',d:'0:34',tall:1}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const kind=(f,c)=>/^mbb/.test(f)?'Basketball graphic':/north-campus|fixer|aggie-cover|president|aggie-fall/.test(f)?'Campaign poster':/senate|eboard/.test(f)?'Member reveal':/quise/.test(f)?'Promo graphic':'Event flyer';
 
-// lightbox shared by designs and photos
-(function(){
-  const lb=document.getElementById('lb'),img=lb.querySelector('img'),cap=lb.querySelector('p');let set=[],i=0,last;
+$('#gal').innerHTML=designs.map(([f,c])=>{const k=kind(f,c),s=`assets/work/${f}.jpg`;return `<button class="card" data-zoom data-src="${s}" data-cap="${esc(c)}" data-find="${esc((c+' '+k+' flyer design').toLowerCase())}"><div class="poster"><img class="bk" loading="lazy" src="${s}" alt=""><img class="fg" loading="lazy" src="${s}" alt=""></div><div class="t">${esc(c)}</div><div class="m">${k}</div></button>`}).join('');
+const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span></div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
+$('#vids').innerHTML=videos.map(vcard).join('');
+$('#pics').innerHTML=photos.map(f=>{const c=f.startsWith('pumpkin')?'Pumpkin painting night':'Aggie move-in day';return `<button data-zoom data-src="assets/photo/${f}.jpg" data-cap="${c}" data-find="${c.toLowerCase()} photo photography event" aria-label="${c}, open photo"><img loading="lazy" src="assets/photo/${f}.jpg" alt=""></button>`}).join('');
+
+// filters and search
+const chips=[['All',''],['Flyers','flyer'],['Videos','video'],['Photos','photo'],['Basketball','basketball'],['RHA','rha'],['Campaigns','campaign'],['Recaps','recap'],['Promos','promo']];
+$('#chips').innerHTML=chips.map(([n,k])=>`<button data-k="${k}" aria-pressed="${!k}">${n}</button>`).join('');
+let term='',open=false;
+const cols=()=>getComputedStyle($('#gal')).gridTemplateColumns.split(' ').length;
+function render(){
+  const words=term.split(/\s+/).filter(Boolean);let total=0;
+  $$('[data-work]').forEach(sec=>{let n=0;sec.querySelectorAll('[data-find]').forEach(c=>{const hit=words.every(w=>c.dataset.find.includes(w));c.hidden=!hit||(sec.id==='flyers'&&!term&&!open&&n>=cols()*2);if(hit)n++});sec.hidden=!n;total+=n});
+  $('#moreW').hidden=!!term;$('#none').hidden=!!total;
+  $$('[data-info]').forEach(s=>s.hidden=!!term);
+  $('#more').textContent=open?'Show fewer':'Show all flyers';
+  $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===term));
+}
+function setTerm(t){term=t;render()}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value='';setTerm(b.dataset.k);scrollTo(0,0)}};
+$('#q').oninput=e=>{if(!$('#watch').hidden)location.hash='top';setTerm(e.target.value.trim().toLowerCase());scrollTo(0,0)};
+$('#search').onsubmit=e=>{e.preventDefault();$('#q').blur()};
+$('#more').onclick=()=>{open=!open;render();if(!open)$('#flyers').scrollIntoView()};
+addEventListener('resize',render);render();
+$('#menu').onclick=()=>document.body.classList.toggle('mini');
+if(innerWidth<1100)document.body.classList.add('mini');
+
+// video page: #watch=name, so links and the back button work
+const vid=$('#vid');let homeY=0,clicked=false;
+$('#home').addEventListener('click',e=>{if(e.target.closest('[data-v]'))homeY=scrollY});
+document.addEventListener('click',e=>{if(e.target.closest('[data-v]'))clicked=true});
+function route(){
+  const m=location.hash.match(/^#watch=(.+)$/),o=m&&videos.find(x=>x.v===m[1]),was=!$('#watch').hidden;
+  $('#watch').hidden=!o;$('#home').hidden=!!o;
+  if(o){
+    vid.poster=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;vid.src=`assets/video/${o.v}.mp4`;
+    $('#wT').textContent=o.t;$('#wS').textContent=o.s+' · '+o.d;
+    $('#next').innerHTML=videos.filter(x=>x!==o).map(vcard).join('');
+    document.title=o.t+' — rytnFX';scrollTo(0,0);$('#wT').focus({preventScroll:true});
+    if(clicked)vid.play().catch(()=>{});
+  }else{
+    document.title='rytnFX — Flyers, Event Video & Photography · Greensboro, NC';
+    if(was){vid.pause();vid.removeAttribute('src');vid.load();const el=location.hash.length>1&&location.hash!=='#top'&&document.getElementById(location.hash.slice(1));el?el.scrollIntoView():scrollTo(0,location.hash==='#top'?0:homeY)}
+  }
+  clicked=false;mark();
+}
+addEventListener('hashchange',route);
+// section links always show the full page first
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.v)return;if(term){$('#q').value='';setTerm('')}
+  const id=a.getAttribute('href').slice(1);if(location.hash==='#'+id){e.preventDefault();id==='top'?scrollTo(0,0):document.getElementById(id).scrollIntoView()}});
+const secs=['flyers','videos','photos','prices','gear','about'];
+function mark(){let on='top';if(!$('#watch').hidden)on='videos';else if(scrollY>40)for(const s of secs){const el=document.getElementById(s);if(!el.hidden&&el.getBoundingClientRect().top<innerHeight*.4)on=s}
+  $$('.side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on))}
+addEventListener('scroll',mark,{passive:true});route();
+
+// quiet preview on hover, desktop only
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  let t,p;const stop=()=>{clearTimeout(t);if(p){p.pause();p.removeAttribute('src');p.load();p.remove();p=null}};
+  $$('#vids .card').forEach(c=>{c.addEventListener('mouseenter',()=>{stop();t=setTimeout(()=>{p=document.createElement('video');p.muted=true;p.playsInline=true;p.loop=true;p.src=`assets/video/${c.dataset.v}.mp4#t=8`;const el=p;p.onplaying=()=>{el.style.opacity=1};p.style.opacity=0;c.querySelector('.th .fg').after(p);p.play().catch(()=>{})},600)});c.addEventListener('mouseleave',stop);c.addEventListener('click',stop)});
+}
+
+// full-size viewer
+(()=>{const lb=$('#lb'),img=lb.querySelector('img'),cap=lb.querySelector('p');let set=[],i=0,last;
   const show=n=>{i=(n+set.length)%set.length;const b=set[i];img.src=b.dataset.src;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap};
-  document.addEventListener('click',e=>{const b=e.target.closest('#gal button,#photos button');if(!b)return;
-    set=[...b.parentElement.querySelectorAll('button')].filter(x=>x.offsetParent!==null);last=b;show(set.indexOf(b));lb.hidden=false;lb.querySelector('.x').focus()});
-  const close=()=>{lb.hidden=true;last&&last.focus()};
-  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(i+1)};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;set=[...b.parentElement.children].filter(x=>!x.hidden);last=b;show(set.indexOf(b));lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus()});
+  const close=()=>{lb.hidden=true;document.body.style.overflow='';last&&last.focus()};
+  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
   lb.onclick=e=>{if(e.target===lb)close()};
-  addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+  addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);
+    if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')],k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 })();
-
-// reel player
-(function(){
-  const v=document.getElementById('vid'),stage=document.getElementById('stage'),t=document.getElementById('nowT'),s=document.getElementById('nowS');
-  document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;
-    document.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));
-    v.poster=`assets/video/${b.dataset.v}.jpg`;v.src=`assets/video/${b.dataset.v}.mp4`;stage.classList.toggle('tall',!!b.dataset.tall);
-    t.textContent=b.dataset.t;s.innerHTML=b.dataset.s;v.play().catch(()=>{});
-    if(innerWidth<900)stage.scrollIntoView({behavior:'smooth',block:'center'});});
-})();
-
-
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.06});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
