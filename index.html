@@ -231,6 +231,58 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
 .busy .spin{opacity:1;animation:turn .8s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
 
+/* player */
+.stage{--pos:0;--buf:0;--hov:0;outline:0;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.stage svg{fill:currentColor;display:block}
+.stage:focus-visible{outline:0}
+.ctl{position:absolute;inset:auto 0 0;padding:56px 14px 6px;background:linear-gradient(transparent,rgba(0,0,0,.78));transition:opacity .25s;color:#fff;pointer-events:none}
+.ctl>*{pointer-events:auto}
+.stage.rest .ctl>*{pointer-events:none}
+.stage.rest .ctl{opacity:0}
+.stage.rest{cursor:none}
+.track{position:relative;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none;outline:0}
+.rail{position:relative;width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.24);overflow:hidden;transition:height .15s}
+.rail i{position:absolute;inset:0;transform-origin:0 50%}
+.rail .buf{background:rgba(255,255,255,.3);transform:scaleX(var(--buf))}
+.rail .hov{background:rgba(255,255,255,.3);transform:scaleX(var(--hov));opacity:0}
+.rail .fil{background:var(--gold);transform:scaleX(var(--pos))}
+.knob{position:absolute;left:calc(var(--pos)*100%);top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .15s}
+.track:is(:hover,:focus-visible,.drag) .rail{height:7px}
+.track:is(:hover,:focus-visible,.drag) .knob{transform:scale(1)}
+.track:focus-visible .knob{box-shadow:0 0 0 4px rgba(255,212,130,.4)}
+.track:is(:hover,.drag) .hov{opacity:1}
+.peek{position:absolute;bottom:24px;left:0;width:176px;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;pointer-events:none;text-align:center}
+.track:is(:hover,.drag) .peek{opacity:1;transform:none}
+.peek span{display:block;width:176px;height:99px;border-radius:8px;border:2px solid #fff;background:#000 0 0/1000% 500% no-repeat}
+.peek em{display:inline-block;font-style:normal;font-weight:500;font-size:13px;margin-top:5px;padding:1px 7px;border-radius:5px;background:rgba(0,0,0,.75)}
+.row{display:flex;align-items:center;gap:4px;height:44px}
+.row button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background-color .2s,transform .15s}
+.row button:hover{background:rgba(255,255,255,.16)}
+.row button:active{transform:scale(.92)}
+.row svg{width:24px;height:24px}
+.row .rate{width:auto;min-width:44px;padding:0 8px;border-radius:20px;margin-left:auto;font-weight:500;text-align:center}
+.time{font-size:13px;font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap}
+.vol{display:flex;align-items:center}
+.vol input{appearance:none;-webkit-appearance:none;width:0;opacity:0;height:20px;background:none;cursor:pointer;transition:width .2s,opacity .2s,margin .2s;--v:1}
+.vol:is(:hover,:focus-within) input{width:72px;opacity:1;margin:0 6px 0 2px}
+.vol input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff calc(var(--v)*100%),rgba(255,255,255,.3) 0)}
+.vol input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff calc(var(--v)*100%),rgba(255,255,255,.3) 0)}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:#fff}
+.vol input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.big,.pulse{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff}
+.big{z-index:2;transition:background-color .2s,color .2s,transform .15s,opacity .25s}
+.big:hover{background:var(--gold);color:var(--gold-ink)}
+.big:active{transform:scale(.94)}
+.big svg,.pulse svg{width:34px;height:34px}
+.pulse{opacity:0;pointer-events:none}
+.stage.busy .big{opacity:0}
+.stage:fullscreen{max-height:none;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
+.stage:fullscreen .ctl{padding-inline:28px;padding-bottom:14px}
+.seen{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3)}
+.seen::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(var(--w));transform-origin:0 50%}
+@media (hover:none){.vol input{display:none}.rail{height:5px}.knob{transform:scale(1)}.track{height:26px}.track:hover:not(.drag) .peek{opacity:0}}
+@container (max-width:460px){.peek,.peek span{width:128px}.peek span{height:72px}.big{width:60px;height:60px;margin:-30px}.ctl{padding-inline:10px}}
+
 /* motion */
 .pill,.ib,.chips button,.side a,.search button{transition:background-color .2s,color .2s,transform .15s}
 .pill:active,.ib:active,.chips button:active{transform:scale(.95)}
@@ -247,6 +299,13 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
 <div class="load" id="load" aria-hidden="true"><div class="sheet"></div><div class="mark"><img class="base" src="assets/img/rytnfx.png" alt=""><img class="fill" src="assets/img/rytnfx.png" alt=""></div></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.400a1 1 0 0 0 0-1.600l-11-7.400C7.9 3.3 7 3.8 7 4.600z"/></symbol>
+  <symbol id="p-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></symbol>
+  <symbol id="p-again" viewBox="0 0 24 24"><path d="M12 5V1.800L6.8 6 12 10.200V7a5.5 5.5 0 1 1-5.5 5.500h-2A7.5 7.5 0 1 0 12 5z"/></symbol>
+  <symbol id="p-vol" viewBox="0 0 24 24"><path d="M3 9.500v5h3.500L12 19V5L6.5 9.500z"/><path d="M15 8.500a5 5 0 0 1 0 7M17.5 5.800a8.8 8.8 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="p-mute" viewBox="0 0 24 24"><path d="M3 9.500v5h3.500L12 19V5L6.5 9.500z"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="p-full" viewBox="0 0 24 24"><path d="M4.5 9V4.500H9M15 4.500h4.500V9M19.5 15v4.500H15M9 19.500H4.500V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="p-small" viewBox="0 0 24 24"><path d="M9 4.500V9H4.500M19.5 9H15V4.500M15 19.500V15h4.500M4.5 15H9v4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-menu-i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
   <symbol id="i-flyer" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 11h7M8.5 16.5h3"/></symbol>
@@ -294,7 +353,22 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
 
 <div id="watch" class="watch" hidden>
   <div>
-    <div class="stage"><video id="vid" controls playsinline preload="metadata"></video><div class="spin" aria-hidden="true"></div></div>
+    <div class="stage"><video id="vid" controls playsinline preload="metadata"></video><div class="spin" aria-hidden="true"></div>
+      <div class="pulse" id="pulse" aria-hidden="true"><svg><use href="#p-play"/></svg></div>
+      <button class="big" id="big" aria-label="Play" hidden><svg><use href="#p-play"/></svg></button>
+      <div class="ctl" id="ctl" hidden>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="rail"><i class="buf"></i><i class="hov"></i><i class="fil"></i></div><b class="knob"></b>
+          <div class="peek" aria-hidden="true"><span></span><em></em></div>
+        </div>
+        <div class="row">
+          <button id="cPlay" aria-label="Play"><svg><use href="#p-play"/></svg></button>
+          <div class="vol"><button id="cMute" aria-label="Mute"><svg><use href="#p-vol"/></svg></button><input id="cVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
+          <span class="time"><span id="cNow">0:00</span> / <span id="cDur">0:00</span></span>
+          <button id="cRate" class="rate" aria-label="Playback speed, 1x">1x</button>
+          <button id="cFull" aria-label="Full screen"><svg><use href="#p-full"/></svg></button>
+        </div>
+      </div></div>
     <div class="inf">
       <h2 id="wT" tabindex="-1"></h2>
       <div class="own"><img class="av" src="assets/img/avatar.jpg" alt=""><div><b>rytnFX</b><small>Ryan Kevena</small></div><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener">Book a video</a><a class="pill back" href="#videos">All videos</a></div>
@@ -409,7 +483,10 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const kind=(f,c)=>/^mbb/.test(f)?'Basketball graphic':/north-campus|fixer|aggie-cover|president|aggie-fall|amber/.test(f)?'Campaign poster':/senate|eboard|kevena-pr/.test(f)?'Member reveal':/quise/.test(f)?'Promo graphic':/christmas|independence/.test(f)?'Holiday graphic':/whala/.test(f)?'Illustrated poster':'Event flyer';
 
 $('#gal').innerHTML=designs.map(([f,c])=>{const k=kind(f,c),s=`assets/work/${f}.jpg`;return `<button class="card" data-zoom data-src="${s}" data-cap="${esc(c)}" data-find="${esc((c+' '+k+' flyer design').toLowerCase())}"><div class="poster wait"><img class="bk" loading="lazy" src="${s}" alt=""><img class="fg" loading="lazy" src="${s}" alt=""></div><div class="t">${esc(c)}</div><div class="m">${k}</div></button>`}).join('');
-const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th wait${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span></div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
+// how far each video has been watched, kept in this browser only
+let watched={};try{watched=JSON.parse(localStorage.rytnWatched||'{}')||{}}catch(e){}
+const seenBar=v=>watched[v]>.02?`<span class="seen" style="--w:${watched[v]}"></span>`:'';
+const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th wait${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span>${seenBar(o.v)}</div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
 $('#vids').innerHTML=videos.map(vcard).join('');
 $('#pics').innerHTML=photos.map(f=>{const c=sets[f.replace(/-\d+$/,'')];return `<button class="wait${upright.includes(f)?' tall':''}" data-zoom data-src="assets/photo/${f}.jpg" data-cap="${c}" data-find="${c.toLowerCase()} photo photography event" aria-label="${c}, open photo"><img loading="lazy" src="assets/photo/${f}.jpg" alt=""></button>`}).join('');
 
@@ -443,18 +520,74 @@ const barGo=()=>{bar.className='bar';bar.offsetWidth;bar.classList.add('go')},ba
 vid.addEventListener('waiting',()=>stage.classList.add('busy'));['playing','pause','error','emptied'].forEach(n=>vid.addEventListener(n,()=>stage.classList.remove('busy')));
 $('#home').addEventListener('click',e=>{if(e.target.closest('[data-v]'))homeY=scrollY});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(c&&!e.metaKey&&!e.ctrlKey){clicked=true;from=c.querySelector('.th')}});
+
+// custom player: gold watch bar, frame previews, keyboard control
+const player=(()=>{
+  const ctl=$('#ctl'),big=$('#big'),track=$('#track'),peek=track.querySelector('.peek'),pic=peek.querySelector('span'),lab=peek.querySelector('em'),vol=$('#cVol'),pulse=$('#pulse');
+  const touch=matchMedia('(hover:none)');let cur=null,drag=false,idle,raf,saved=0,resume=0;
+  vid.controls=false;ctl.hidden=false;stage.tabIndex=-1;
+  const icon=(b,n)=>b.querySelector('use').setAttribute('href','#p-'+n);
+  const clock=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+  const len=()=>isFinite(vid.duration)&&vid.duration>0?vid.duration:cur?cur.d.split(':').reduce((a,b)=>a*60+ +b,0):0;
+  const set=(k,v)=>stage.style.setProperty(k,v);
+  function paint(){const d=len(),p=d?Math.min(1,vid.currentTime/d):0;set('--pos',p);$('#cNow').textContent=clock(vid.currentTime);track.setAttribute('aria-valuenow',Math.round(p*100));track.setAttribute('aria-valuetext',clock(vid.currentTime)+' of '+clock(d))}
+  const tick=()=>{paint();raf=vid.paused?0:requestAnimationFrame(tick)};
+  function wake(){stage.classList.remove('rest');clearTimeout(idle);if(!vid.paused&&!drag)idle=setTimeout(()=>{if(!vid.paused&&!drag&&!ctl.querySelector(':focus-visible'))stage.classList.add('rest')},2500)}
+  function face(){const n=vid.ended?'again':vid.paused?'play':'pause',l=vid.ended?'Replay':vid.paused?'Play':'Pause';[$('#cPlay'),big].forEach(b=>{icon(b,n);b.setAttribute('aria-label',l)});big.hidden=!vid.paused;wake()}
+  function save(done){if(!cur||!vid.currentTime)return;const p=done?1:vid.currentTime/len();watched[cur.v]=p>.95?1:+p.toFixed(3);try{localStorage.rytnWatched=JSON.stringify(watched)}catch(e){}}
+  function flash(n){icon(pulse,n);if(!still.matches)pulse.animate([{opacity:.95,transform:'scale(.8)'},{opacity:0,transform:'scale(1.35)'}],{duration:480,easing:'ease-out'})}
+  function toggle(show){if(vid.paused){vid.play().catch(()=>{});if(show)flash('play')}else{vid.pause()}}
+  const seek=t=>{const d=len();if(!d)return;vid.currentTime=Math.min(Math.max(0,t),Math.max(0,d-.05));paint();wake()};
+  const loud=v=>{vid.volume=Math.min(1,Math.max(0,v));vid.muted=vid.volume===0;wake()};
+  const mute=()=>{if(vid.muted||!vid.volume){vid.muted=false;if(!vid.volume)vid.volume=.5}else vid.muted=true;wake()};
+  const full=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen()};
+  const rates=[1,1.25,1.5,2,.75];
+  // seeking
+  const at=e=>{const b=track.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))};
+  function look(e){const b=track.getBoundingClientRect(),p=at(e),w=peek.offsetWidth,f=Math.min(49,Math.floor(p*50));set('--hov',p);lab.textContent=clock(p*len());
+    peek.style.left=Math.min(b.width-w,Math.max(0,p*b.width-w/2))+'px';
+    if(cur&&pic.dataset.v!==cur.v){pic.dataset.v=cur.v;pic.style.backgroundImage=`url(assets/video/${cur.v}-strip.jpg)`}
+    pic.style.backgroundPosition=(f%10)/9*100+'% '+Math.floor(f/10)/4*100+'%'}
+  track.addEventListener('pointerdown',e=>{if(e.button)return;drag=true;track.classList.add('drag');track.setPointerCapture(e.pointerId);look(e);seek(at(e)*len())});
+  track.addEventListener('pointermove',e=>{look(e);if(drag)seek(at(e)*len())});
+  ['pointerup','pointercancel'].forEach(n=>track.addEventListener(n,()=>{drag=false;track.classList.remove('drag');save();wake()}));
+  // buttons
+  $('#cPlay').onclick=()=>toggle();big.onclick=()=>toggle();$('#cMute').onclick=mute;$('#cFull').onclick=full;vol.oninput=()=>loud(+vol.value);
+  $('#cRate').onclick=e=>{const n=rates[(rates.indexOf(vid.playbackRate)+1)%rates.length];vid.defaultPlaybackRate=vid.playbackRate=n;wake()};
+  // after a mouse click, hand focus back so the space bar keeps meaning play and pause
+  stage.addEventListener('click',e=>{if(e.detail&&e.target.closest('button'))stage.focus({preventScroll:true})});
+  let tapT;vid.addEventListener('click',()=>{if(touch.matches){if(vid.paused)toggle();else if(stage.classList.contains('rest'))wake();else stage.classList.add('rest');return}
+    clearTimeout(tapT);tapT=setTimeout(()=>{const p=vid.paused;toggle();flash(p?'play':'pause')},0)});
+  vid.addEventListener('dblclick',()=>{if(!touch.matches)full()});
+  stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')wake()});stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!vid.paused&&!drag)stage.classList.add('rest')});ctl.addEventListener('focusin',wake);
+  // state
+  vid.addEventListener('play',()=>{face();if(!raf)tick()});vid.addEventListener('pause',()=>{face();save()});vid.addEventListener('ended',()=>{save(true);face()});
+  vid.addEventListener('timeupdate',()=>{paint();if(Math.abs(vid.currentTime-saved)>3){saved=vid.currentTime;if(!vid.paused)save()}});
+  vid.addEventListener('loadedmetadata',()=>{$('#cDur').textContent=clock(len());if(resume){vid.currentTime=resume*len();resume=0}paint()});
+  vid.addEventListener('progress',()=>{const b=vid.buffered,d=len();let m=0;for(let i=0;i<b.length;i++)if(b.start(i)<=vid.currentTime+.5)m=Math.max(m,b.end(i));set('--buf',d?m/d:0)});
+  vid.addEventListener('volumechange',()=>{const v=vid.muted?0:vid.volume;vol.value=v;vol.style.setProperty('--v',v);icon($('#cMute'),v?'vol':'mute');$('#cMute').setAttribute('aria-label',v?'Mute':'Unmute')});
+  vid.addEventListener('ratechange',()=>{$('#cRate').textContent=vid.playbackRate+'x';$('#cRate').setAttribute('aria-label','Playback speed, '+vid.playbackRate+'x')});
+  document.addEventListener('fullscreenchange',()=>{const f=!!document.fullscreenElement;icon($('#cFull'),f?'small':'full');$('#cFull').setAttribute('aria-label',f?'Exit full screen':'Full screen');wake()});
+  addEventListener('pagehide',()=>{if(cur)save()});
+  addEventListener('keydown',e=>{if(!cur||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input'))return;const k=e.key.toLowerCase(),t=vid.currentTime,btn=e.target.closest('button,a');
+    const act=k===' '?btn?0:()=>{const p=vid.paused;toggle();flash(p?'play':'pause')}:k==='k'?()=>{const p=vid.paused;toggle();flash(p?'play':'pause')}:k==='arrowleft'?()=>seek(t-5):k==='arrowright'?()=>seek(t+5):k==='j'?()=>seek(t-10):k==='l'?()=>seek(t+10):k==='m'?mute:k==='f'?full:/^[0-9]$/.test(k)?()=>seek(k/10*len()):e.target===track&&k==='home'?()=>seek(0):e.target===track&&k==='end'?()=>seek(len()):(k==='arrowup'||k==='arrowdown')&&stage.contains(e.target)?()=>loud((vid.muted?0:vid.volume)+(k==='arrowup'?.1:-.1)):0;
+    if(act){e.preventDefault();act()}});
+  return{load(o){if(cur&&cur!==o)save();cur=o;saved=0;const w=watched[o.v]||0;resume=w>.03&&w<.95?w:0;set('--pos',resume);set('--buf',0);$('#cNow').textContent=clock(resume*len());$('#cDur').textContent=o.d;face()},
+    leave(){save();cur=null;if(document.fullscreenElement)document.exitFullscreen();
+      $$('#vids .card').forEach(c=>{const t=c.querySelector('.th');t.querySelector('.seen')?.remove();t.insertAdjacentHTML('beforeend',seenBar(c.dataset.v))})}};
+})();
 function route(){
   const m=location.hash.match(/^#watch=(.+)$/),o=m&&videos.find(x=>x.v===m[1]),was=!$('#watch').hidden;
   $('#watch').hidden=!o;$('#home').hidden=!!o;
   if(o){
-    vid.poster=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;vid.src=`assets/video/${o.v}.mp4`;
+    player.load(o);vid.poster=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;vid.src=`assets/video/${o.v}.mp4`;
     $('#wT').textContent=o.t;$('#wS').textContent=o.s+' · '+o.d;
     $('#next').innerHTML=videos.filter(x=>x!==o).map(vcard).join('');
     document.title=o.t+' — rytnFX';jump(0);if(clicked)barGo();$('#wT').focus({preventScroll:true});
     if(clicked)vid.play().catch(()=>{});
   }else{
     document.title='rytnFX — Flyers, Event Video & Photography · Greensboro, NC';
-    if(was){barEnd();vid.pause();vid.removeAttribute('src');vid.load();const el=location.hash.length>1&&location.hash!=='#top'&&document.getElementById(location.hash.slice(1));el?el.scrollIntoView({behavior:'instant'}):jump(location.hash==='#top'?0:homeY)}
+    if(was){player.leave();barEnd();vid.pause();vid.removeAttribute('src');vid.load();const el=location.hash.length>1&&location.hash!=='#top'&&document.getElementById(location.hash.slice(1));el?el.scrollIntoView({behavior:'instant'}):jump(location.hash==='#top'?0:homeY)}
   }
   clicked=false;now=o?o.v:'';mark();
 }
