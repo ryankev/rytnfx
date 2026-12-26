@@ -99,8 +99,10 @@ main{margin-left:var(--side);padding-top:var(--top)}
 .th.tall .bk{filter:blur(18px) brightness(.6);transform:scale(1.15)}
 .du{position:absolute;right:8px;bottom:8px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.8);font-size:12px;font-weight:500}
 .meta{display:flex;gap:12px}
-.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pics{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pics button{border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--raised)}
+.pics .tall{grid-row:span 2;aspect-ratio:auto;position:relative}
+.pics .tall img{position:absolute;inset:0}
 .pics img{width:100%;height:100%;object-fit:cover}
 .poster,.th,.pics button{transition:border-radius .2s}
 .card:hover .poster,.card:hover .th,.pics button:hover{border-radius:4px}
@@ -334,7 +336,8 @@ const designs=[
  ['mbb-birthday',"Men's Basketball — Player Birthday"],['fixer-upper','Fixer Upper'],['aggie-cover','Aggie cover'],
  ['the-president','The President'],['independence','Happy Independence, 1891'],['quise-visuals','@quisevisuals promo'],
  ['mbb-birthday-2','Player Birthday — alternate cut']];
-const photos=['move-in-005','move-in-013','move-in-003','pumpkin-049','move-in-004','move-in-012','move-in-006','pumpkin-051','move-in-002','move-in-014','move-in-010','pumpkin-050','move-in-007','move-in-011','move-in-009','pumpkin-052','move-in-008'];
+const photos=['crowning-2052','campus-2571','indoor-2616','celebration-2858','crowning-2075','celebration-2872','move-in-005','indoor-2613','campus-2568','move-in-013','crowning-2056','celebration-2869','move-in-003','campus-2573','indoor-2622','celebration-2877','crowning-2082','pumpkin-049','move-in-004','move-in-012','move-in-006','pumpkin-051','move-in-002','move-in-014','move-in-010','pumpkin-050','move-in-007','move-in-011','move-in-009','pumpkin-052','move-in-008'];
+const sets={crowning:'Crowning night',campus:'On campus',indoor:'Indoor portraits',celebration:'Celebration night',pumpkin:'Pumpkin painting night','move-in':'Aggie move-in day'},upright=['campus-2571','campus-2573'];
 const videos=[
  {v:'african-night-promo',t:"The Fresh Prince of l'Afrique — African Night 2026 Promo",s:'African Night · Promo skit',d:'1:38',th:1},
  {v:'celebrity-recap',t:'Oh, So You Want to Be a Celebrity? — Recap',s:'RHA showcase · Event recap',d:'2:06',th:1},
@@ -351,7 +354,7 @@ const kind=(f,c)=>/^mbb/.test(f)?'Basketball graphic':/north-campus|fixer|aggie-
 $('#gal').innerHTML=designs.map(([f,c])=>{const k=kind(f,c),s=`assets/work/${f}.jpg`;return `<button class="card" data-zoom data-src="${s}" data-cap="${esc(c)}" data-find="${esc((c+' '+k+' flyer design').toLowerCase())}"><div class="poster"><img class="bk" loading="lazy" src="${s}" alt=""><img class="fg" loading="lazy" src="${s}" alt=""></div><div class="t">${esc(c)}</div><div class="m">${k}</div></button>`}).join('');
 const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span></div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
 $('#vids').innerHTML=videos.map(vcard).join('');
-$('#pics').innerHTML=photos.map(f=>{const c=f.startsWith('pumpkin')?'Pumpkin painting night':'Aggie move-in day';return `<button data-zoom data-src="assets/photo/${f}.jpg" data-cap="${c}" data-find="${c.toLowerCase()} photo photography event" aria-label="${c}, open photo"><img loading="lazy" src="assets/photo/${f}.jpg" alt=""></button>`}).join('');
+$('#pics').innerHTML=photos.map(f=>{const c=sets[f.replace(/-\d+$/,'')];return `<button${upright.includes(f)?' class="tall"':''} data-zoom data-src="assets/photo/${f}.jpg" data-cap="${c}" data-find="${c.toLowerCase()} photo photography event" aria-label="${c}, open photo"><img loading="lazy" src="assets/photo/${f}.jpg" alt=""></button>`}).join('');
 
 // filters and search
 const chips=[['All',''],['Flyers','flyer'],['Videos','video'],['Photos','photo'],['Basketball','basketball'],['RHA','rha'],['Campaigns','campaign'],['Recaps','recap'],['Promos','promo']];
