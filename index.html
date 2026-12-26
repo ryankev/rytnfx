@@ -327,16 +327,19 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
 
 <script>
 const designs=[
- ['mbb-game-day',"NC A&T Men's Basketball — Game Day"],['engineering-senate','College of Engineering Senate 2026–2027'],['celebrity-show','Oh, So You Want to Be a Celebrity? — RHA'],
- ['aggie-fall','Aggie Fall — campaign poster'],['senate-portrait','Engineering Senate — member portrait'],['aggie-cinema','Aggie Cinema — RHA'],
- ['mbb-game-week',"NC A&T Men's Basketball — Game Week"],['mister-north-campus','Mister North Campus — RHA'],['celebrity-interest','Celebrity Showcase Interest Meeting — RHA'],
- ['rha-3v3','RHA 3v3 Tournament'],['majesty-in-midnight','Majesty in Midnight Crowning — RHA'],['celebrity','So You Wanna Be a Celebrity? — RHA'],
- ['mbb-final-ecu',"NC A&T Men's Basketball — Final at ECU"],['intern-council','Intern & Community Council'],['rha-eboard','RHA Executive Board 2026–2027'],
- ['e-week','E-Week'],['miss-our-aggies','We Miss Our Aggies'],['milkshakes','Milkshakes & Mocktails'],
- ['mbb-birthday',"Men's Basketball — Player Birthday"],['fixer-upper','Fixer Upper'],['aggie-cover','Aggie cover'],
- ['the-president','The President'],['independence','Happy Independence, 1891'],['quise-visuals','@quisevisuals promo'],
- ['mbb-birthday-2','Player Birthday — alternate cut']];
-const photos=['crowning-2052','campus-2571','indoor-2616','celebration-2858','crowning-2075','celebration-2872','move-in-005','indoor-2613','campus-2568','move-in-013','crowning-2056','celebration-2869','move-in-003','campus-2573','indoor-2622','celebration-2877','crowning-2082','pumpkin-049','move-in-004','move-in-012','move-in-006','pumpkin-051','move-in-002','move-in-014','move-in-010','pumpkin-050','move-in-007','move-in-011','move-in-009','pumpkin-052','move-in-008'];
+ ['mbb-final-wau',"NC A&T Men's Basketball — Final vs Washington Adventist"],['christmas-rha','Merry Christmas — RHA'],['african-night-after-party','African Night After Party'],
+ ['engineering-senate','College of Engineering Senate 2026–2027'],['celebrity-show','Oh, So You Want to Be a Celebrity? — RHA'],['aggie-fall','Aggie Fall — campaign poster'],
+ ['amber-artis','Amber Artis for COBE Senator'],['mbb-game-day',"NC A&T Men's Basketball — Game Day"],['paint-and-freeze','Paint & Freeze — RHA'],
+ ['aggie-cinema','Aggie Cinema — RHA'],['fem-and-free','Fem & Free Dance Class'],['senate-portrait','Engineering Senate — member portrait'],
+ ['rha-3v3','RHA 3v3 Tournament'],['mister-north-campus','Mister North Campus — RHA'],['mbb-game-week',"NC A&T Men's Basketball — Game Week"],
+ ['water-whala','Water Whala poster'],['majesty-in-midnight','Majesty in Midnight Crowning — RHA'],['celebrity-interest','Celebrity Showcase Interest Meeting — RHA'],
+ ['fitness-week','Mu Psi Fitness Week'],['intern-council','Intern & Community Council'],['rha-eboard','RHA Executive Board 2026–2027'],
+ ['mbb-final-ecu',"NC A&T Men's Basketball — Final at ECU"],['rha-3v3-lens','RHA 3v3 Tournament Lens'],['independence','Happy Independence, 1891'],
+ ['celebrity','So You Wanna Be a Celebrity? — RHA'],['miss-our-aggies','We Miss Our Aggies'],['milkshakes','Milkshakes & Mocktails'],
+ ['fixer-upper','Fixer Upper'],['mbb-birthday',"Men's Basketball — Player Birthday"],['e-week','E-Week'],
+ ['aggie-cover','Aggie cover'],['celebrity-crowd','So You Want to Be a Celebrity — RHA, crowd edition'],['the-president','The President'],
+ ['paint-and-freeze-2','Paint & Freeze — RHA, alternate version'],['quise-visuals','@quisevisuals promo'],['mbb-birthday-2','Player Birthday — alternate cut']];
+const photos=['crowning-2052','campus-2571','indoor-2616','celebration-2858','crowning-2075','celebration-2872','move-in-005','indoor-2613','campus-2568','move-in-013','crowning-2056','celebration-2869','move-in-003','campus-2573','celebration-2877','crowning-2082','pumpkin-049','move-in-004','move-in-012','move-in-006','pumpkin-051','move-in-002','move-in-014','move-in-010','pumpkin-050','move-in-007','move-in-011','move-in-009','pumpkin-052','move-in-008'];
 const sets={crowning:'Crowning night',campus:'On campus',indoor:'Indoor portraits',celebration:'Celebration night',pumpkin:'Pumpkin painting night','move-in':'Aggie move-in day'},upright=['campus-2571','campus-2573'];
 const videos=[
  {v:'african-night-promo',t:"The Fresh Prince of l'Afrique — African Night 2026 Promo",s:'African Night · Promo skit',d:'1:38',th:1},
@@ -349,7 +352,7 @@ const videos=[
  {v:'esl-retreat',t:'ESL Retreat',s:'Vertical social cut',d:'0:34',tall:1}];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const kind=(f,c)=>/^mbb/.test(f)?'Basketball graphic':/north-campus|fixer|aggie-cover|president|aggie-fall/.test(f)?'Campaign poster':/senate|eboard/.test(f)?'Member reveal':/quise/.test(f)?'Promo graphic':'Event flyer';
+const kind=(f,c)=>/^mbb/.test(f)?'Basketball graphic':/north-campus|fixer|aggie-cover|president|aggie-fall|amber/.test(f)?'Campaign poster':/senate|eboard/.test(f)?'Member reveal':/quise/.test(f)?'Promo graphic':/christmas|independence/.test(f)?'Holiday graphic':/whala/.test(f)?'Illustrated poster':'Event flyer';
 
 $('#gal').innerHTML=designs.map(([f,c])=>{const k=kind(f,c),s=`assets/work/${f}.jpg`;return `<button class="card" data-zoom data-src="${s}" data-cap="${esc(c)}" data-find="${esc((c+' '+k+' flyer design').toLowerCase())}"><div class="poster"><img class="bk" loading="lazy" src="${s}" alt=""><img class="fg" loading="lazy" src="${s}" alt=""></div><div class="t">${esc(c)}</div><div class="m">${k}</div></button>`}).join('');
 const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span></div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
