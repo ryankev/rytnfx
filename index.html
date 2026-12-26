@@ -13,6 +13,10 @@
 <link rel="icon" href="assets/img/avatar.jpg">
 <link rel="apple-touch-icon" href="assets/img/avatar.jpg">
 <link rel="preload" href="assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(d=>{d.classList.add('js');let seen;try{seen=sessionStorage.rytnIntro}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)d.classList.add('intro')})(document.documentElement)
+</script>
 <style>
 @font-face{font-family:Roboto;src:url(assets/fonts/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
@@ -201,9 +205,46 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
   .bot{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .bot a{display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:10px}
 }
+
+/* loading: intro, placeholders, progress */
+.load{display:none}
+.intro .load{position:fixed;inset:0;z-index:100;display:grid;place-items:center;animation:bail 0s 6s forwards}
+.load .sheet{position:absolute;inset:0;background:var(--bg)}
+.load .mark{position:relative;width:min(300px,62vw)}
+.load img{width:100%;filter:brightness(0) invert(1)}
+.load .base{opacity:.16}
+.load .fill{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);transition:clip-path .45s cubic-bezier(.3,.7,.2,1)}
+.intro .brand img{visibility:hidden}
+@keyframes bail{to{visibility:hidden}}
+.js .poster img,.js .th img,.js .pics img{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .wait img{opacity:0}
+.th.wait{background:var(--raised)}
+.pics button{position:relative}
+.wait::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.5s ease-in-out infinite}
+@keyframes sweep{to{transform:translateX(100%)}}
+.bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+.bar.go{opacity:1;transform:scaleX(.8);transition:transform 6s cubic-bezier(.05,.8,.2,1)}
+.bar.end{opacity:0;transform:scaleX(1);transition:transform .2s ease-out,opacity .3s .2s}
+.stage{position:relative}
+.spin{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;border:4px solid rgba(255,255,255,.22);border-top-color:#fff;opacity:0;pointer-events:none;transition:opacity .2s}
+.busy .spin{opacity:1;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+
+/* motion */
+.pill,.ib,.chips button,.side a,.search button{transition:background-color .2s,color .2s,transform .15s}
+.pill:active,.ib:active,.chips button:active{transform:scale(.95)}
+.th video{transition:opacity .35s}
+@media (hover:hover){.card:hover .th .fg,.pics button:hover img{transform:scale(1.04)}.card:hover .poster .fg{transform:scale(1.02)}}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+::view-transition-old(stage),::view-transition-new(stage){height:100%;width:100%;object-fit:cover;overflow:clip;border-radius:12px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wait::after{display:none}.busy .spin{animation:turn 1.6s linear infinite!important}}
 </style>
 </head>
 <body>
+<div class="load" id="load" aria-hidden="true"><div class="sheet"></div><div class="mark"><img class="base" src="assets/img/rytnfx.png" alt=""><img class="fill" src="assets/img/rytnfx.png" alt=""></div></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-menu-i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
@@ -252,7 +293,7 @@ footer{padding:20px var(--pad) 40px;color:var(--muted);font-size:13px}
 
 <div id="watch" class="watch" hidden>
   <div>
-    <div class="stage"><video id="vid" controls playsinline preload="metadata"></video></div>
+    <div class="stage"><video id="vid" controls playsinline preload="metadata"></video><div class="spin" aria-hidden="true"></div></div>
     <div class="inf">
       <h2 id="wT" tabindex="-1"></h2>
       <div class="own"><img class="av" src="assets/img/avatar.jpg" alt=""><div><b>rytnFX</b><small>Ryan Kevena</small></div><a class="pill gold" href="https://www.instagram.com/rytnfx" target="_blank" rel="noopener">Book a video</a><a class="pill back" href="#videos">All videos</a></div>
@@ -352,13 +393,24 @@ const videos=[
  {v:'intern-teaser',t:'Intern Program Teaser',s:'RHA · Recruitment promo',d:'0:24'},
  {v:'esl-retreat',t:'ESL Retreat',s:'Vertical social cut',d:'0:34',tall:1}];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+// placeholders clear as each picture arrives (or fails)
+const ready=e=>{const i=e.target;if(i.tagName==='IMG'&&!i.classList.contains('bk'))i.closest('.wait')?.classList.remove('wait')};
+document.addEventListener('load',ready,true);document.addEventListener('error',ready,true);
+// one shared entrance: short rise, slight stagger, only for what is on screen
+const EASE='cubic-bezier(.2,.75,.2,1)';
+function enter(els,base=0){if(still.matches)return;els.filter(e=>{const b=e.getBoundingClientRect();return b.height&&b.top<innerHeight&&b.bottom>0}).slice(0,24).forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:460,delay:base+i*30,easing:EASE,fill:'backwards'}))}
+// page changes blend where the browser supports it, and just happen where it doesn't
+function blend(fn){if(!document.startViewTransition||still.matches||document.hidden){fn();return Promise.resolve()}
+  const v=document.startViewTransition(fn);v.ready.catch(()=>{});return v.finished.catch(()=>{})}
+const jump=y=>scrollTo({top:y,behavior:'instant'});
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const kind=(f,c)=>/^mbb/.test(f)?'Basketball graphic':/north-campus|fixer|aggie-cover|president|aggie-fall|amber/.test(f)?'Campaign poster':/senate|eboard|kevena-pr/.test(f)?'Member reveal':/quise/.test(f)?'Promo graphic':/christmas|independence/.test(f)?'Holiday graphic':/whala/.test(f)?'Illustrated poster':'Event flyer';
 
-$('#gal').innerHTML=designs.map(([f,c])=>{const k=kind(f,c),s=`assets/work/${f}.jpg`;return `<button class="card" data-zoom data-src="${s}" data-cap="${esc(c)}" data-find="${esc((c+' '+k+' flyer design').toLowerCase())}"><div class="poster"><img class="bk" loading="lazy" src="${s}" alt=""><img class="fg" loading="lazy" src="${s}" alt=""></div><div class="t">${esc(c)}</div><div class="m">${k}</div></button>`}).join('');
-const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span></div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
+$('#gal').innerHTML=designs.map(([f,c])=>{const k=kind(f,c),s=`assets/work/${f}.jpg`;return `<button class="card" data-zoom data-src="${s}" data-cap="${esc(c)}" data-find="${esc((c+' '+k+' flyer design').toLowerCase())}"><div class="poster wait"><img class="bk" loading="lazy" src="${s}" alt=""><img class="fg" loading="lazy" src="${s}" alt=""></div><div class="t">${esc(c)}</div><div class="m">${k}</div></button>`}).join('');
+const vcard=o=>{const s=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;return `<a class="card" href="#watch=${o.v}" data-v="${o.v}" data-find="${esc((o.t+' '+o.s+' video').toLowerCase())}"><div class="th wait${o.tall?' tall':''}">${o.tall?`<img class="bk" loading="lazy" src="${s}" alt="">`:''}<img class="fg" loading="lazy" src="${s}" alt=""><span class="du">${o.d}</span></div><div class="meta"><img class="av" src="assets/img/avatar.jpg" alt=""><div><div class="t">${esc(o.t)}</div><div class="m">rytnFX</div><div class="m" style="margin:0">${esc(o.s)}</div></div></div></a>`};
 $('#vids').innerHTML=videos.map(vcard).join('');
-$('#pics').innerHTML=photos.map(f=>{const c=sets[f.replace(/-\d+$/,'')];return `<button${upright.includes(f)?' class="tall"':''} data-zoom data-src="assets/photo/${f}.jpg" data-cap="${c}" data-find="${c.toLowerCase()} photo photography event" aria-label="${c}, open photo"><img loading="lazy" src="assets/photo/${f}.jpg" alt=""></button>`}).join('');
+$('#pics').innerHTML=photos.map(f=>{const c=sets[f.replace(/-\d+$/,'')];return `<button class="wait${upright.includes(f)?' tall':''}" data-zoom data-src="assets/photo/${f}.jpg" data-cap="${c}" data-find="${c.toLowerCase()} photo photography event" aria-label="${c}, open photo"><img loading="lazy" src="assets/photo/${f}.jpg" alt=""></button>`}).join('');
 
 // filters and search
 const chips=[['All',''],['Flyers','flyer'],['Videos','video'],['Photos','photo'],['Basketball','basketball'],['RHA','rha'],['Campaigns','campaign'],['Recaps','recap'],['Promos','promo']];
@@ -374,18 +426,22 @@ function render(){
   $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===term));
 }
 function setTerm(t){term=t;render()}
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value='';setTerm(b.dataset.k);scrollTo(0,0)}};
-$('#q').oninput=e=>{if(!$('#watch').hidden)location.hash='top';setTerm(e.target.value.trim().toLowerCase());scrollTo(0,0)};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value='';if(b.dataset.k===term)return;setTerm(b.dataset.k);jump(0);enter($$('#home [data-find]'))}};
+$('#q').oninput=e=>{if(!$('#watch').hidden)location.hash='top';setTerm(e.target.value.trim().toLowerCase());jump(0)};
 $('#search').onsubmit=e=>{e.preventDefault();$('#q').blur()};
-$('#more').onclick=()=>{open=!open;render();if(!open)$('#flyers').scrollIntoView()};
+$('#more').onclick=()=>{const had=new Set($$('#gal .card').filter(c=>!c.hidden));open=!open;render();if(open)enter($$('#gal .card').filter(c=>!had.has(c)));else $('#flyers').scrollIntoView({behavior:'instant'})};
 addEventListener('resize',render);render();
-$('#menu').onclick=()=>document.body.classList.toggle('mini');
+$('#menu').onclick=()=>blend(()=>document.body.classList.toggle('mini'));
 if(innerWidth<1100)document.body.classList.add('mini');
 
 // video page: #watch=name, so links and the back button work
-const vid=$('#vid');let homeY=0,clicked=false;
+const vid=$('#vid');let homeY=0,clicked=false,from=null,now='';
+const bar=$('#bar'),stage=$('.stage');
+const barGo=()=>{bar.className='bar';bar.offsetWidth;bar.classList.add('go')},barEnd=()=>{if(bar.classList.contains('go'))bar.className='bar end'};
+['loadeddata','error'].forEach(n=>vid.addEventListener(n,barEnd));
+vid.addEventListener('waiting',()=>stage.classList.add('busy'));['playing','pause','error','emptied'].forEach(n=>vid.addEventListener(n,()=>stage.classList.remove('busy')));
 $('#home').addEventListener('click',e=>{if(e.target.closest('[data-v]'))homeY=scrollY});
-document.addEventListener('click',e=>{if(e.target.closest('[data-v]'))clicked=true});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(c&&!e.metaKey&&!e.ctrlKey){clicked=true;from=c.querySelector('.th')}});
 function route(){
   const m=location.hash.match(/^#watch=(.+)$/),o=m&&videos.find(x=>x.v===m[1]),was=!$('#watch').hidden;
   $('#watch').hidden=!o;$('#home').hidden=!!o;
@@ -393,18 +449,27 @@ function route(){
     vid.poster=`assets/video/${o.v}${o.th?'-thumb':''}.jpg`;vid.src=`assets/video/${o.v}.mp4`;
     $('#wT').textContent=o.t;$('#wS').textContent=o.s+' · '+o.d;
     $('#next').innerHTML=videos.filter(x=>x!==o).map(vcard).join('');
-    document.title=o.t+' — rytnFX';scrollTo(0,0);$('#wT').focus({preventScroll:true});
+    document.title=o.t+' — rytnFX';jump(0);if(clicked)barGo();$('#wT').focus({preventScroll:true});
     if(clicked)vid.play().catch(()=>{});
   }else{
     document.title='rytnFX — Flyers, Event Video & Photography · Greensboro, NC';
-    if(was){vid.pause();vid.removeAttribute('src');vid.load();const el=location.hash.length>1&&location.hash!=='#top'&&document.getElementById(location.hash.slice(1));el?el.scrollIntoView():scrollTo(0,location.hash==='#top'?0:homeY)}
+    if(was){barEnd();vid.pause();vid.removeAttribute('src');vid.load();const el=location.hash.length>1&&location.hash!=='#top'&&document.getElementById(location.hash.slice(1));el?el.scrollIntoView({behavior:'instant'}):jump(location.hash==='#top'?0:homeY)}
   }
-  clicked=false;mark();
+  clicked=false;now=o?o.v:'';mark();
 }
-addEventListener('hashchange',route);
+// the thumbnail grows into the player, and shrinks back on the way out
+addEventListener('hashchange',()=>{
+  const m=location.hash.match(/^#watch=(.+)$/),was=now;
+  if(!m&&!was){route();return}
+  const tag=(el,on)=>{if(el)el.style.viewTransitionName=on?'stage':''};
+  const start=was?(from||stage):from;let end;tag(start,1);from=null;
+  blend(()=>{tag(start,0);route();
+    if(now)end=stage;else{const t=document.querySelector(`#vids [data-v="${was}"] .th`),b=t&&t.getBoundingClientRect();if(b&&b.height&&b.top<innerHeight&&b.bottom>0)end=t}
+    tag(end,1)}).then(()=>{tag(end,0);if(!end)tag(start,0)});
+});
 // section links always show the full page first
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.v)return;if(term){$('#q').value='';setTerm('')}
-  const id=a.getAttribute('href').slice(1);if(location.hash==='#'+id){e.preventDefault();id==='top'?scrollTo(0,0):document.getElementById(id).scrollIntoView()}});
+  const id=a.getAttribute('href').slice(1);if(location.hash==='#'+id){e.preventDefault();id==='top'?scrollTo({top:0}):document.getElementById(id).scrollIntoView()}});
 const secs=['flyers','videos','photos','prices','gear','about'];
 function mark(){let on='top';if(!$('#watch').hidden)on='videos';else if(scrollY>40)for(const s of secs){const el=document.getElementById(s);if(!el.hidden&&el.getBoundingClientRect().top<innerHeight*.4)on=s}
   $$('.side a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on))}
@@ -417,14 +482,44 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 }
 
 // full-size viewer
-(()=>{const lb=$('#lb'),img=lb.querySelector('img'),cap=lb.querySelector('p');let set=[],i=0,last;
-  const show=n=>{i=(n+set.length)%set.length;const b=set[i];img.src=b.dataset.src;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap};
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;set=[...b.parentElement.children].filter(x=>!x.hidden);last=b;show(set.indexOf(b));lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus()});
-  const close=()=>{lb.hidden=true;document.body.style.overflow='';last&&last.focus()};
-  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
+(()=>{const lb=$('#lb'),img=lb.querySelector('img'),cap=lb.querySelector('p');let set=[],i=0,last,shut=null;
+  const move=(k,o)=>still.matches?null:img.animate(k,{duration:320,easing:EASE,...o});
+  // where a tile's picture sits, expressed as a transform of the big picture
+  const at=el=>{const p=el&&(el.querySelector('.poster')||el),t=p&&p.getBoundingClientRect(),f=img.getBoundingClientRect();if(!t||!t.height||!f.height||t.bottom<0||t.top>innerHeight)return null;
+    const k=Math.min(t.width/f.width,t.height/f.height);return `translate(${t.left+t.width/2-f.left-f.width/2}px,${t.top+t.height/2-f.top-f.height/2}px) scale(${k})`};
+  const put=n=>{i=(n+set.length)%set.length;const b=set[i];img.src=b.dataset.src;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap;return img.decode().catch(()=>{})};
+  const go=async d=>{const n=i+d,want=(n+set.length)%set.length;img.style.opacity=0;await put(n);if(i!==want)return;img.style.opacity='';move([{opacity:0,transform:`translateX(${d*28}px)`},{opacity:1,transform:'none'}],{duration:260})};
+  const openUp=async b=>{if(shut){shut.cancel();shut=null}set=[...b.parentElement.children].filter(x=>!x.hidden);last=b;lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus();
+    if(!still.matches)lb.animate([{backgroundColor:'rgba(0,0,0,0)'},{}],{duration:260});
+    img.style.opacity=0;await put(set.indexOf(b));img.style.opacity='';const f=at(b);move(f?[{transform:f},{transform:'none'}]:[{opacity:0},{opacity:1}])};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b)openUp(b)});
+  const done=()=>{lb.hidden=true;shut=null;document.body.style.overflow='';last&&last.focus({preventScroll:true})};
+  const close=()=>{if(shut)return;if(still.matches)return done();const f=at(set[i]);
+    img.animate(f?[{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:f,opacity:0}]:[{opacity:1},{opacity:0,transform:'scale(.96)'}],{duration:230,easing:EASE,fill:'forwards'}).onfinish=e=>setTimeout(()=>e.target.cancel(),40);
+    shut=lb.animate([{},{backgroundColor:'rgba(0,0,0,0)'}],{duration:230,fill:'forwards'});const mine=shut;mine.onfinish=()=>{if(shut!==mine)return;done();mine.cancel()}};
+  lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>go(-1);lb.querySelector('.nx').onclick=()=>go(1);
   lb.onclick=e=>{if(e.target===lb)close()};
-  addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);
+  addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);
     if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')],k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+})();
+
+// price, gear and about panels rise once as they scroll in
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const n=es.filter(e=>e.isIntersecting).map(e=>e.target);n.forEach(e=>io.unobserve(e));enter(n)});$$('.box,.chan>*').forEach(e=>io.observe(e))}
+
+// intro: the logo fills as the first screen really loads, then settles into the header
+(()=>{const root=document.documentElement,el=$('#load');if(!root.classList.contains('intro')){el.remove();return}
+  try{sessionStorage.rytnIntro=1}catch(e){}
+  const mark=el.querySelector('.mark'),fill=el.querySelector('.fill'),wait=t=>new Promise(r=>setTimeout(r,t));
+  const pics=$$('#gal .fg').filter(i=>{const b=i.getBoundingClientRect();return b.height&&b.top<innerHeight});
+  const jobs=[document.fonts?document.fonts.ready:0,...pics.map(i=>i.complete?0:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}))];
+  let n=0;jobs.forEach(j=>Promise.resolve(j).then(()=>fill.style.setProperty('--p',12+88*++n/jobs.length+'%')));
+  Promise.all([Promise.race([Promise.all(jobs),wait(3000)]),wait(900)]).then(async()=>{
+    fill.style.setProperty('--p','100%');await wait(380);
+    const a=mark.getBoundingClientRect(),b=$('.brand img').getBoundingClientRect();
+    if($('#watch').hidden)enter($$('#gal .card'),120);
+    el.querySelector('.sheet').animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
+    await mark.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${b.width/a.width})`}],{duration:620,easing:'cubic-bezier(.6,0,.15,1)',fill:'forwards'}).finished;
+  }).catch(()=>{}).then(()=>{root.classList.remove('intro');el.remove()});
 })();
 </script>
 </body>
